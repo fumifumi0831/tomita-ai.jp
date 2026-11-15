@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-11-16",
   "note": "Jグランツ（国・東京都）とJ-Net21（区市町村）から、東京都内の中小企業・個人事業主が使える受付中の制度を選んだもの。deadlineは日本時間、nullは公式サイトで確認。maxEmployeesは従業員数の上限、nullは制限なし。 fitは業種や状況を問わず広く使える制度に付ける印で、personは個人のお客さま相手の店・サービス、companyは会社相手の事業に合うもの。特定の業種・地域・状況（創業直後、事業承継、観光など）向けの制度は空の配列。",
   "purposeLabels": {
     "it": "ITやデジタルを取り入れたい",
@@ -23,24 +23,6 @@
       "maxEmployees": null,
       "summary": "デジタルツールを新しく導入する費用の一部を助成します。会社のほか個人事業主も対象です。",
       "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003ZH5uUAG",
-      "fit": [
-        "person",
-        "company"
-      ]
-    },
-    {
-      "title": "経営力強化に向けた創意工夫チャレンジ促進事業（業務改善コース・第3回）",
-      "org": "東京都",
-      "purposes": [
-        "it",
-        "equip",
-        "sales"
-      ],
-      "maxAmount": 6000000,
-      "deadline": "2026-11-13T16:00",
-      "maxEmployees": null,
-      "summary": "今の事業を深めて発展させる計画を作ると、審査で認められた経費が助成されます。個人事業主も対象です。",
-      "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003pt0jUAA",
       "fit": [
         "person",
         "company"
@@ -92,19 +74,6 @@
       "maxEmployees": 20,
       "summary": "創業して間もない小規模事業者の、販路開拓などの取り組みを支援します。",
       "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003kEuHUAU",
-      "fit": []
-    },
-    {
-      "title": "中小企業成長加速化補助金（3次公募）",
-      "org": "国",
-      "purposes": [
-        "equip"
-      ],
-      "maxAmount": 500000000,
-      "deadline": "2026-11-12T15:00",
-      "maxEmployees": null,
-      "summary": "大きく成長を目指す中小企業の、大規模な設備投資を支援します。",
-      "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDdjfMAD",
       "fit": []
     },
     {
@@ -161,20 +130,6 @@
       "maxEmployees": 300,
       "summary": "事業の引き継ぎに取り組む中小企業の費用を助成します。",
       "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003ao2zUAA",
-      "fit": []
-    },
-    {
-      "title": "事業承継を契機とした成長支援事業（販路開拓コース・第2回）",
-      "org": "東京都",
-      "purposes": [
-        "succession",
-        "sales"
-      ],
-      "maxAmount": 3000000,
-      "deadline": "2026-11-12T16:00",
-      "maxEmployees": null,
-      "summary": "事業を引き継いだことをきっかけに、販路を広げる取り組みを支援します。",
-      "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDdtCMAT",
       "fit": []
     },
     {
@@ -445,6 +400,58 @@
       "maxEmployees": null,
       "summary": "国の「先端設備等導入計画」を作って設備投資をする区内の中小企業に、設備の費用の一部を補助します。先着順です。",
       "url": "https://j-net21.smrj.go.jp/snavi/articles/193223",
+      "fit": []
+    },
+    {
+      "title": "課題解決型製品・サービス等の販路拡大助成（令和8年度第2回）",
+      "org": "東京都",
+      "purposes": [
+        "sales"
+      ],
+      "maxAmount": 1500000,
+      "deadline": "2026-11-30T23:59",
+      "maxEmployees": null,
+      "summary": "防災・高齢者や介護・DX・暑さ対策の分野で自社が企画・製造した製品やサービスについて、展示会への出展やECサイトへの出店、PR用サイトの制作など販路を広げる費用の一部を助成します。",
+      "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDY36MAH",
+      "fit": []
+    },
+    {
+      "title": "中小企業収益力強化サポート事業",
+      "org": "東京都",
+      "purposes": [
+        "cost"
+      ],
+      "maxAmount": null,
+      "deadline": "2026-12-14T23:59",
+      "maxEmployees": null,
+      "summary": "物価高騰などでコストが増えている都内の中小企業に、収益力を高める計画づくりとその実行を支援し、実行に必要な経費の一部も助成します。",
+      "url": "https://j-net21.smrj.go.jp/snavi/articles/196188",
+      "fit": []
+    },
+    {
+      "title": "調布市市内事業者物価高騰支援事業（いきいきわくわく応援事業）",
+      "org": "調布市",
+      "purposes": [
+        "cost"
+      ],
+      "maxAmount": null,
+      "deadline": "2027-01-29T23:59",
+      "maxEmployees": null,
+      "summary": "物価高騰の影響を受ける調布市内の事業者に、燃料費や電気・ガス料金の一部を補助して支援します。",
+      "url": "https://j-net21.smrj.go.jp/snavi/articles/196013",
+      "fit": []
+    },
+    {
+      "title": "昭島市物価高騰対応事業者支援給付金",
+      "org": "昭島市",
+      "purposes": [
+        "cost"
+      ],
+      "maxAmount": 100000,
+      "deadline": "2027-01-29T23:59",
+      "maxEmployees": null,
+      "summary": "物価高騰の影響を受ける昭島市内の法人・個人事業主に、1事業者あたり一律10万円の給付金を支給して支援します（受付は12月1日から）。",
+      "url": "https://j-net21.smrj.go.jp/snavi/articles/195857",
       "fit": []
     }
   ]
