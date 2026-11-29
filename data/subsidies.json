@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "note": "Jグランツ（国・東京都）とJ-Net21（区市町村）から、東京都内の中小企業・個人事業主が使える受付中の制度を選んだもの。deadlineは日本時間、nullは公式サイトで確認。maxEmployeesは従業員数の上限、nullは制限なし。 fitは業種や状況を問わず広く使える制度に付ける印で、personは個人のお客さま相手の店・サービス、companyは会社相手の事業に合うもの。特定の業種・地域・状況（創業直後、事業承継、観光など）向けの制度は空の配列。",
   "purposeLabels": {
     "it": "ITやデジタルを取り入れたい",
@@ -23,22 +23,6 @@
       "maxEmployees": null,
       "summary": "デジタルツールを新しく導入する費用の一部を助成します。会社のほか個人事業主も対象です。",
       "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003ZH5uUAG",
-      "fit": [
-        "person",
-        "company"
-      ]
-    },
-    {
-      "title": "躍進的な事業推進のための設備投資支援事業（第14回）",
-      "org": "東京都",
-      "purposes": [
-        "equip"
-      ],
-      "maxAmount": 200000000,
-      "deadline": "2026-11-24T13:00",
-      "maxEmployees": null,
-      "summary": "製品やサービスの質を高めたり、生産能力を広げたりするための機械設備の導入費用を助成します。",
-      "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003rLvpUAE",
       "fit": [
         "person",
         "company"
@@ -253,6 +237,20 @@
       ]
     },
     {
+      "title": "女性活躍のための施設整備助成金（リース費用助成コース）",
+      "org": "東京都",
+      "purposes": [
+        "people",
+        "equip"
+      ],
+      "maxAmount": 900000,
+      "deadline": "2027-02-26T23:59",
+      "maxEmployees": 300,
+      "summary": "建設業や運輸業などをはじめ、女性専用の職場環境を整える都内の中小企業に、そのリース費用を助成します。",
+      "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003ps4fUAA",
+      "fit": []
+    },
+    {
       "title": "中小企業の外国人従業員に対する研修等支援助成金（一般コース・令和8年度）",
       "org": "東京都",
       "purposes": [
@@ -403,17 +401,31 @@
       "fit": []
     },
     {
-      "title": "事業承継を契機とした成長支援事業（一般コース）",
+      "title": "事業承継を契機とした成長支援事業（一般コース・第3回）",
       "org": "東京都",
       "purposes": [
         "succession",
         "start"
       ],
-      "maxAmount": null,
-      "deadline": "2026-12-25T23:59",
+      "maxAmount": 8000000,
+      "deadline": "2026-12-25T16:00",
       "maxEmployees": null,
       "summary": "事業を引き継いだ後継者が新しい事業に取り組むときに、費用の一部を助成し、専門家の派遣でも支援します。",
-      "url": "https://j-net21.smrj.go.jp/snavi/articles/196496",
+      "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ0000041nyrUAA",
+      "fit": []
+    },
+    {
+      "title": "事業承継を契機とした成長支援事業（販路開拓コース・第3回）",
+      "org": "東京都",
+      "purposes": [
+        "succession",
+        "sales"
+      ],
+      "maxAmount": 3000000,
+      "deadline": "2026-12-25T16:00",
+      "maxEmployees": null,
+      "summary": "事業を引き継いだ後継者が、新しい販路を広げる取り組みにかかる費用の一部を助成します。",
+      "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ0000041oIDUAY",
       "fit": []
     },
     {
