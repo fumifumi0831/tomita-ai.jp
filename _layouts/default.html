@@ -21,7 +21,9 @@ body{margin:0}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:16px}
 a{color:#2F5D50}a:hover{color:#1F4238}
-@media (max-width: 480px){.site-nav{gap:14px!important;font-size:14px!important;line-height:1.6}.contact-text{text-align:left;font-size:16px!important}}
+.site-nav a{white-space:nowrap}
+@media (max-width: 480px){.site-header-inner{padding-left:16px!important;padding-right:16px!important}.site-nav{gap:12px!important;font-size:14px!important;line-height:1.6}.contact-text{text-align:left;font-size:16px!important}}
+@media (max-width: 399px){.site-nav{gap:10px!important;font-size:13px!important}}
 .rise{display:block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .ridge .line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .5s cubic-bezier(.4,0,.2,1) forwards}
