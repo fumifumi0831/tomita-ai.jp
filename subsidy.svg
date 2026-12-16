@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 315" font-family="sans-serif">
+<rect width="600" height="315" fill="#d8e9df"/>
+<circle cx="520" cy="60" r="160" fill="#c6dfd1"/>
+<path fill="#9fc8b5" d="M0 315V155h45v-50h32v150h38v-48h26v108M600 315V136h-46v32h-42v147"/>
+<rect x="76" y="34" width="448" height="249" rx="18" fill="white"/>
+<text x="106" y="86" font-size="25" font-weight="bold" fill="#204c40">東京の補助金・助成金さがし</text>
+<text x="106" y="126" font-size="17" fill="#4a5250">やりたいこと</text>
+<rect x="104" y="141" width="139" height="41" rx="20" fill="#2f5d50"/>
+<rect x="252" y="141" width="132" height="41" rx="20" fill="white" stroke="#809f94"/>
+<text x="125" y="168" font-size="17" fill="white">ITを導入する</text>
+<text x="267" y="168" font-size="17" fill="#204c40">販路を広げる</text>
+<path stroke="#d8e9df" stroke-width="10" stroke-linecap="round" d="M110 216h230M110 244h180"/>
+<g stroke="#245447" stroke-width="15" stroke-linecap="round"><path d="M484 225l56 56"/><circle cx="448" cy="192" r="53" fill="#f1f9f4"/></g>
+<path stroke="#cf8d32" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M432 174l16 19 16-19m-16 19v19m-14-17h28m-28 10h28"/>
+</svg>
