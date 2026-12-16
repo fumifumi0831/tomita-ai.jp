@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 315" font-family="sans-serif">
+<rect width="600" height="315" fill="#f3e9d8"/>
+<path fill="#fff" d="M78 55h320q20 0 20 20v51q0 20-20 20H116l-38 25v-25q-20 0-20-20V75q0-20 20-20"/>
+<text x="90" y="108" fill="#2f5d50" font-size="21">お店の設備を新しくしたいです</text>
+<path fill="#2f5d50" d="M200 168h320q20 0 20 20v49q0 20-20 20v25l-38-25H200q-20 0-20-20v-49q0-20 20-20"/>
+<text x="211" y="221" fill="white" font-size="21">どの地域でお探しですか？</text>
+</svg>

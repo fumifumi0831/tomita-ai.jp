@@ -1,0 +1,149 @@
+<style>
+
+.sb-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;border:0}
+.sb-chip{position:relative}
+.sb-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.sb-chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #C9D6CF;border-radius:22px;background:#FFFFFF;font-size:16px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.sb-chip input:checked+span{background:#2F5D50;border-color:#2F5D50;color:#FFFFFF;font-weight:700}
+.sb-chip input:focus-visible+span{outline:3px solid #9DC3B4;outline-offset:2px}
+.sb-select{min-height:46px;padding:0 14px;border:1px solid #C9D6CF;border-radius:10px;background:#FFFFFF;font:inherit;font-size:16px;color:#23282A;max-width:100%}
+.sb-card{background:#FFFFFF;border:1px solid #DCE3DE;border-radius:16px;padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.sb-card.is-closed{opacity:.5}
+.sb-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.sb-tag{font-size:13px;font-weight:700;border-radius:10px;padding:0 10px;line-height:1.9}
+.sb-tag.org{background:#EEF3F0;color:#2F5D50}
+.sb-tag.soon{background:#FBE9E3;color:#A23B1B}
+.sb-tag.open{background:#EEF3F0;color:#2F5D50}
+.sb-facts{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px;color:#4A5250;font-variant-numeric:tabular-nums}
+.sb-facts b{color:#23282A}
+
+.guide{padding:36px 0 46px}.guide h1{font-size:clamp(27px,4vw,48px);margin:14px 0;letter-spacing:-.025em}.guide p{margin:6px 0}.guide .label{margin-top:32px}.guide small{font-size:14px;color:var(--b)}
+.results{padding:42px 0}.results ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:0}.sb-card a{margin-top:auto;color:var(--b);border-bottom:1px solid}.sb-card h3{overflow-wrap:anywhere}.results h2{font-size:22px;margin:0 0 20px}
+#sb-form{display:grid;gap:26px}#sb-form fieldset{margin:0;padding:0;border:0;min-width:0}#sb-form legend{font-weight:bold;padding:0 0 12px}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.controls button{border:0;background:none;color:var(--b);text-decoration:underline;font:inherit;cursor:pointer}.return{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:40px 0 12px}
+@media(max-width:800px){.results ul{grid-template-columns:1fr}.sb-card{padding:20px}.sb-chip span{font-size:15px;padding:0 12px}.guide{padding:15px 0 28px}.controls button{font-size:14px}.results h2{font-size:18px}}
+</style>
+<main>
+<section class="wrap guide">
+<a class="line" href="index.html#works">公開中のアプリに戻る</a>
+<div class="label">TOKYO BUSINESS SUPPORT</div>
+<h1>東京の<em>補助金・助成金</em>さがし</h1>
+<p>東京都内の中小企業・個人事業主向けに、事業の目的と従業員数から制度の候補を絞り込めます。</p>
+<small>試作版 <span id="sb-updated"></span></small>
+<p>掲載後に受付が終了したり、条件が変わったりする場合があります。申請前に必ず公式サイトでご確認ください。</p>
+</section>
+<section class="band results"><div class="wrap">
+<form id="sb-form"><fieldset><legend>やりたいこと（複数選択可）</legend><div class="sb-chips" id="sb-purposes"></div></fieldset>
+<div class="controls"><label for="sb-size"><b>従業員数</b></label>
+<select id="sb-size" class="sb-select">
+<option value="0">指定しない</option>
+<option value="5">5人以下</option>
+<option value="20">6〜20人</option>
+<option value="300">21〜300人</option>
+<option value="301">301人以上</option>
+</select>
+<button type="reset">条件をクリア</button></div></form>
+<hr style="border:0;border-top:1px solid #b6cfc4;margin:30px 0">
+<h2 id="sb-count" aria-live="polite">候補を読み込んでいます</h2>
+<ul id="sb-list"></ul>
+<details><summary>情報源と掲載範囲</summary><p><a class="line" href="https://www.jgrants-portal.go.jp/">Jグランツ</a>と<a class="line" href="https://j-net21.smrj.go.jp/">J-Net21</a>から、国・都・区市町村の制度の一部を掲載しています。登録された締切を過ぎたものは非表示です。締切が不明なものは一覧の最後に表示します。</p></details>
+<div class="return"><a class="btn" href="index.html#works">ホームに戻る</a><a class="line" href="works.html?type=アプリ">アプリ一覧を見る</a></div>
+</div></section></main>
+<script>
+
+
+(function () {
+  var PURPOSES = [], DATA = [];
+  var box = document.getElementById('sb-purposes');
+  function buildChips() {
+    PURPOSES.forEach(function (p) {
+      var label = document.createElement('label');
+      label.className = 'sb-chip';
+      label.innerHTML = '<input type="checkbox" id="sb-p-' + p[0] + '" value="' + p[0] + '"><span>' + p[1] + '</span>';
+      box.appendChild(label);
+    });
+  }
+
+  function yen(n) {
+    if (!n) return '枠により異なる';
+    if (n >= 100000000) return (n / 100000000) + '億円';
+    return (n / 10000).toLocaleString('ja-JP') + '万円';
+  }
+  function escapeText(value) {
+    return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function render() {
+    var picked = [].slice.call(box.querySelectorAll('input:checked')).map(function (i) { return i.value; });
+    var size = parseInt(document.getElementById('sb-size').value, 10);
+    var now = new Date();
+    var rows = DATA.filter(function (d) {
+      if (picked.length && !d.p.some(function (x) { return picked.indexOf(x) >= 0; })) return false;
+      if (size && d.maxEmp !== null && (size > d.maxEmp)) return false;
+      return true;
+    }).map(function (d) {
+      var end = d.end ? new Date(d.end + ':00+09:00') : null;
+      var days = end ? Math.ceil((end - now) / 86400000) : null;
+      return { d: d, end: end, days: days, closed: end !== null && (!Number.isFinite(end.getTime()) || end <= now) };
+    }).filter(function (r) { return !r.closed; }).sort(function (a, b) {
+      if (!a.end) return b.end ? 1 : 0;
+      if (!b.end) return -1;
+      return a.end - b.end;
+    });
+
+    var unknown = rows.filter(function (r) { return !r.end; }).length;
+    document.getElementById('sb-count').textContent = rows.length
+      ? '候補 ' + rows.length + '件' + (unknown ? '（うち締切要確認 ' + unknown + '件）' : '')
+      : '該当する候補がありません。条件を変えるか、下の公式サイトをご確認ください。';
+    var list = document.getElementById('sb-list');
+    list.innerHTML = '';
+    rows.forEach(function (r) {
+      var d = r.d;
+      var li = document.createElement('li');
+      li.className = 'sb-card';
+      var deadline = r.end ? d.end.replace('T',' ') + ' 締切（日本時間）' : '締切は公式サイトで確認';
+      var badge = r.days !== null && r.days <= 14 ? '<span class="sb-tag soon">締切間近</span>' : '';
+      li.innerHTML =
+        '<div class="sb-meta"><span class="sb-tag org">' + d.org + '</span>' + badge + '</div>' +
+        '<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.6">' + d.t + '</h3>' +
+        '<p style="margin: 0; font-size: 16px; color: #4A5250">' + d.s + '</p>' +
+        '<div class="sb-facts"><span>上限 <b>' + yen(d.max) + '</b></span><span>' + deadline + '</span>' +
+        (d.maxEmp ? '<span>従業員' + d.maxEmp + '人以下</span>' : '') + '</div>' +
+        '<a href="' + d.u + '" target="_blank" rel="noopener" style="align-self: flex-start; font-size: 16px; font-weight: 700">公式の詳細を見る</a>';
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById('sb-form').addEventListener('change', render);
+  document.getElementById('sb-form').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  function start(json) {
+    PURPOSES = Object.keys(json.purposeLabels).map(function (k) { return [escapeText(k), escapeText(json.purposeLabels[k])]; });
+    DATA = json.items.filter(function(i){ return /^https:\/\//.test(i.url); }).map(function (i) {
+      return { t: escapeText(i.title), org: escapeText(i.org), p: i.purposes, max: i.maxAmount, end: i.deadline, maxEmp: i.maxEmployees, s: escapeText(i.summary), u: escapeText(i.url) };
+    });
+    var u = json.updated.split('-');
+    document.getElementById('sb-updated').textContent = '（' + u[0] + '年' + parseInt(u[1], 10) + '月' + parseInt(u[2], 10) + '日時点の情報）';
+    buildChips();
+    // ほかのページから「やりたいこと」を指定して開かれたとき（例：?p=it,sales）
+    try {
+      (new URLSearchParams(location.search).get('p') || '').split(',').forEach(function (k) {
+        var el = document.getElementById('sb-p-' + k);
+        if (el) el.checked = true;
+      });
+    } catch (err) {}
+    render();
+    setInterval(render, 60000);
+  }
+  document.getElementById('sb-form').addEventListener('reset', function () {setTimeout(render, 0);});
+  if (window.SUBSIDY_DATA) {
+    start(window.SUBSIDY_DATA);
+  } else {
+    fetch('/data/subsidies.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(start)
+      .catch(function () {
+        document.getElementById('sb-count').textContent = '一覧を読み込めませんでした。時間をおいて、もう一度開いてください。';
+      });
+  }
+})();
+
+</script>
