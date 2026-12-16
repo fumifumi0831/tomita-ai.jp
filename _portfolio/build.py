@@ -30,6 +30,9 @@ def render(row):
  if 'english' in d:s+='　<a href="{english}" target="_blank" rel="noopener">英語版を読む</a>'.format(**d)
  return s+'</article>'
 s=Path('template.html').read_text()
+books=[x for x in items if x['type']=='著書']
+book_html='<div class="books"><h3>著書　{label}</h3><strong>『{title}』</strong><p>{body}</p><a class="line" href="{link}" target="_blank" rel="noopener">{action}</a></div>'
+s=s.replace('@@BOOKS@@',''.join(book_html.format(**{k:escape(v) for k,v in b.items()}) for b in books))
 topics=json.loads(Path('interests.json').read_text())
 topic_html='<div class="topic"><h3>{title}</h3><p>{body}</p><a href="{url}">{link}</a></div>'
 s=s.replace('@@TOPICS@@',''.join(topic_html.replace('<a ', '<a target="_blank" rel="noopener" ' if row['url'].startswith('https://') else '<a ').format(**{k:escape(v) for k,v in row.items()}) for row in topics))
