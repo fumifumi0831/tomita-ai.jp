@@ -47,7 +47,13 @@ def page(path,title,body,subject='ご相談',extra=''):
 <footer class="wrap"><span>© {brand}</span><a href="https://tomita-ai.jp/privacy.html">個人情報の取り扱い</a><a href="#top">上に戻る ↑</a></footer>
 <script>const menuBtn=document.getElementById('menu'),links=document.getElementById('nav');function toggleMenu(on){{links.classList.toggle('open',on);menuBtn.setAttribute('aria-expanded',on);menuBtn.textContent=on?'閉じる':'メニュー'}}menuBtn.onclick=()=>toggleMenu(!links.classList.contains('open'));links.onclick=()=>toggleMenu(false);document.addEventListener('keydown',e=>{{if(e.key==='Escape'&&links.classList.contains('open')){{toggleMenu(false);menuBtn.focus()}}}});document.addEventListener('click',e=>{{if(!links.contains(e.target)&&e.target!==menuBtn)toggleMenu(false)}})</script></body></html>''')
 def detail(path,label,title,body,back='news',text='最近の活動'):
- page(path,title,f'<main class="detail"><a href="index.html#{back}">← {text}に戻る</a><div class="eyebrow">{label}</div><h1>{title}</h1>{body}<div class="back"><a href="index.html#{back}">← {text}に戻る</a><a href="#top">上に戻る ↑</a></div></main>',title+'について')
+ heading=f'<h1>{title}</h1>'
+ if path == 'security':
+  first, second = title.split('情報', 1)
+  heading = (f'<h1 style="font-size:clamp(24px,min(6.4vw,max(32px,4.4vw)),38px)">'
+             f'<span style="display:inline-block;max-width:100%">{first}</span><wbr>'
+             f'<span style="display:inline-block;max-width:100%">情報{second}</span></h1>')
+ page(path,title,f'<main class="detail"><a href="index.html#{back}">← {text}に戻る</a><div class="eyebrow">{label}</div>{heading}{body}<div class="back"><a href="index.html#{back}">← {text}に戻る</a><a href="#top">上に戻る ↑</a></div></main>',title+'について')
 services=[
 ('education','学校・保護者の方へ','子どもとAIの付き合い方','「AIがこう言ってたよ」。そんなとき、子どもにどんな言葉を返せるでしょうか。','小学校の保護者会やPTAの家庭教育講座を企画する方へ。主に高学年の家庭を想定していますが、これから使い始めるお子さんの保護者も参加できます。','保護者向け講座の一例（90分）','最初の30分は、家庭で迷った場面を持ち寄り、生成AIの仕組みと、もっともらしい間違いが起きることを学びます。','次の35分は「紙飛行機はなぜ飛ぶの？」を題材に、答えを聞く場合と、実験のヒントを聞く場合を比べます。個人情報を入力せず、講師の実演だけでも参加できます。','最後の25分は、親子の会話を練習します。「どこを折り直すと、もっと遠くまで飛ぶかな？」など、家庭で試す一言を持ち帰ります。','research.html','子どもと生成AIの研究・著書を読む'),
 ('team','企業・地域団体の方へ','日々の仕事とデジタル活用','名簿の引き継ぎから、AIを使ったお知らせづくりまで。身近な作業から考えます。','「この作業はあの人にしか分からない」。そう感じる仕事を一つ、教えてください。担当者が替わっても続けられる方法を一緒に探します。','たとえば、毎月のお知らせづくり','前回のお知らせを例に、原稿を集める人、書く人、確認する人の作業を順番に伺います。','架空の行事を題材にAIで下書きを作り、日時や会場、申し込み先を人が確認する手順を試します。','次の担当者が使えるひな形とチェック項目をまとめます。情報の取り扱いが気になる団体には、セキュリティ講座もご提案します。','security.html','すぎなみ協働プラザでの講座を読む'),
