@@ -46,13 +46,25 @@ def page(path,title,body,subject='ご相談',extra=''):
 <section id="contact" class="contact"><div class="wrap"><h2>ちょっと、お話ししませんか。</h2><p>{hint}</p><a class="btn" href="{mail}">メールで相談する</a><div class="email">info@tomita-ai.jp</div><small>兼業のため、お返事にお時間をいただくことがあります。</small></div></section>
 <footer class="wrap"><span>© {brand}</span><a href="https://tomita-ai.jp/privacy.html">個人情報の取り扱い</a><a href="#top">上に戻る ↑</a></footer>
 <script>const menuBtn=document.getElementById('menu'),links=document.getElementById('nav');function toggleMenu(on){{links.classList.toggle('open',on);menuBtn.setAttribute('aria-expanded',on);menuBtn.textContent=on?'閉じる':'メニュー'}}menuBtn.onclick=()=>toggleMenu(!links.classList.contains('open'));links.onclick=()=>toggleMenu(false);document.addEventListener('keydown',e=>{{if(e.key==='Escape'&&links.classList.contains('open')){{toggleMenu(false);menuBtn.focus()}}}});document.addEventListener('click',e=>{{if(!links.contains(e.target)&&e.target!==menuBtn)toggleMenu(false)}})</script></body></html>''')
+def detail_heading(title):
+ # Keep meaningful phrases together on small screens. Limit long titles to the 760px column.
+ breaks = {
+  '地域団体のための情報セキュリティ講座': '地域団体のための',
+  '調べていること・書いたもの': '調べていること・',
+ }
+ prefix = breaks.get(title, title.partition('、')[0] + '、' if '、' in title else '')
+ content = escape(title)
+ if prefix and title.startswith(prefix):
+  content = '<wbr>'.join(f'<span style="display:inline-block;max-width:100%">{escape(part)}</span>'
+                         for part in (prefix, title[len(prefix):]))
+ if len(title) < 16:
+  return f'<h1>{content}</h1>'
+ scale = min(1, 18 / len(title))
+ return (f'<h1 style="font-size:clamp(24px,min(6.4vw,max(32px,{4.4*scale:g}vw)),{max(24,38*scale):g}px)">'
+         f'{content}</h1>')
+
 def detail(path,label,title,body,back='news',text='最近の活動'):
- heading=f'<h1>{title}</h1>'
- if path == 'security':
-  first, second = title.split('情報', 1)
-  heading = (f'<h1 style="font-size:clamp(24px,min(6.4vw,max(32px,4.4vw)),38px)">'
-             f'<span style="display:inline-block;max-width:100%">{first}</span><wbr>'
-             f'<span style="display:inline-block;max-width:100%">情報{second}</span></h1>')
+ heading=detail_heading(title)
  page(path,title,f'<main class="detail"><a href="index.html#{back}">← {text}に戻る</a><div class="eyebrow">{label}</div>{heading}{body}<div class="back"><a href="index.html#{back}">← {text}に戻る</a><a href="#top">上に戻る ↑</a></div></main>',title+'について')
 services=[
 ('education','学校・保護者の方へ','子どもとAIの付き合い方','「AIがこう言ってたよ」。そんなとき、子どもにどんな言葉を返せるでしょうか。','小学校の保護者会やPTAの家庭教育講座を企画する方へ。主に高学年の家庭を想定していますが、これから使い始めるお子さんの保護者も参加できます。','保護者向け講座の一例（90分）','最初の30分は、家庭で迷った場面を持ち寄り、生成AIの仕組みと、もっともらしい間違いが起きることを学びます。','次の35分は「紙飛行機はなぜ飛ぶの？」を題材に、答えを聞く場合と、実験のヒントを聞く場合を比べます。個人情報を入力せず、講師の実演だけでも参加できます。','最後の25分は、親子の会話を練習します。「どこを折り直すと、もっと遠くまで飛ぶかな？」など、家庭で試す一言を持ち帰ります。','research.html','子どもと生成AIの研究・著書を読む'),
